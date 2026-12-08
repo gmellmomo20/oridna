@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111820">
-<title>ORIDNA - Social Platform</title>
+<meta name="description" content="ORIDNA - عالم واحد. محتوى أصلي. إبداع بلا حدود.">
+<title>ORIDNA - منصة التواصل الاجتماعي</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
@@ -21,14 +21,14 @@ h2{font-size:22px;margin:8px 0;color:#fff}
 .story img{width:57px;height:57px;border-radius:50%;border:2px solid #d6b56d;object-fit:cover}
 .card{background:#19242f;border:1px solid #2a3744;border-radius:15px;overflow:hidden;margin:15px 0}
 .post-head{display:flex;align-items:center;gap:10px;padding:13px}
-.avatar{width:40px;height:40px;border-radius:50%;background:#d6b56d;color:#111820;display:grid;place-items:center;font-weight:bold}
+.avatar{width:40px;height:40px;border-radius:50%;background:#d6b56d;color:#111820;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
 .post-name{font-size:14px;font-weight:bold}
 .post-date{font-size:11px;color:#9eabb7;margin-top:4px}
 .post-image{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#263442}
-.post-text{font-size:14px;line-height:1.8;padding:12px 14px}
-.actions{display:flex;justify-content:space-around;padding:12px;border-top:1px solid #303c48}
-.actions button{background:none;border:0;color:#d5dce3;font-size:13px}
-.actions button:active{color:#d6b56d}
+.post-text{font-size:14px;line-height:1.8;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;justify-content:space-around;padding:12px;border-top:1px solid #303c48;gap:5px}
+.actions button{background:none;border:0;color:#d5dce3;font-size:13px;padding:5px}
+.actions button:active,.actions button.liked{color:#d6b56d}
 .pill{display:inline-block;background:#293747;color:#d6b56d;border-radius:20px;padding:5px 10px;font-size:11px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111820;border-top:1px solid #303b46;display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:10}
 nav button{background:none;border:0;color:#aab5bf;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
@@ -40,14 +40,19 @@ nav button.active{color:#d6b56d}
 input,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #43515e;background:#101820;color:white;margin:10px 0;font:inherit}
 .gold{background:#d6b56d;color:#111820;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
 footer{text-align:center;color:#778592;font-size:11px;padding:25px}
+.empty{color:#9eabb7;font-size:13px;text-align:center;padding:18px}
+.comment-list{padding:0 14px 12px}
+.comment-item{font-size:12px;color:#d5dce3;border-top:1px solid #303c48;padding:8px 0;line-height:1.6}
+.small-input{margin:8px 0;padding:10px}
+.status{color:#d6b56d;font-size:12px;min-height:18px}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">ORIDNA</div>
   <div>
-    <button class="header-btn" onclick="show('explore')">⌕</button>
-    <button class="header-btn" onclick="alert('الإشعارات ستضاف في المرحلة القادمة')">♧</button>
+    <button class="header-btn" aria-label="اكتشف" onclick="show('explore')">⌕</button>
+    <button class="header-btn" aria-label="الإشعارات" onclick="alert('الإشعارات ستضاف في مرحلة لاحقة')">♧</button>
   </div>
 </header>
 <main>
@@ -57,99 +62,297 @@ footer{text-align:center;color:#778592;font-size:11px;padding:25px}
   <div class="pill">✦ اكتشف إبداعات العالم</div>
   <h2 style="font-size:17px;margin-top:25px">قصص المجتمع</h2>
   <div class="stories">
-    <div class="story"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120" alt=""><p>مبدعون</p></div>
-    <div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120" alt=""><p>المجتمع</p></div>
-    <div class="story"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120" alt=""><p>الأصدقاء</p></div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120" alt="مبدعون"><p>مبدعون</p></div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120" alt="المجتمع"><p>المجتمع</p></div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120" alt="الأصدقاء"><p>الأصدقاء</p></div>
   </div>
-  <div class="card">
-    <div class="post-head">
-      <div class="avatar">O</div>
-      <div><div class="post-name">ORIDNA Official</div><div class="post-date">المحتوى المميز · الآن</div></div>
-    </div>
-    <img class="post-image" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900" alt="Creative content">
-    <div class="post-text">كل فكرة عظيمة تبدأ بخطوة. أهلاً بك في عالم ORIDNA، حيث يلتقي الإبداع بالتكنولوجيا.</div>
-    <div class="actions">
-      <button onclick="like(this)">♡ إعجاب <b>0</b></button>
-      <button onclick="alert('ستتوفر التعليقات قريباً')">♧ تعليق</button>
-      <button onclick="share()">↗ مشاركة</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="post-head"><div class="avatar">AI</div><div><div class="post-name">ORIDNA AI</div><div class="post-date">مختبر الإبداع</div></div></div>
-    <img class="post-image" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900" alt="AI creativity">
-    <div class="post-text">اكتشف إمكانيات الذكاء الاصطناعي. تحويل المحتوى الأصلي هو جوهر رؤيتنا.</div>
-    <div class="actions"><button onclick="like(this)">♡ إعجاب <b>0</b></button><button onclick="alert('قريباً')">♧ تعليق</button><button onclick="share()">↗ مشاركة</button></div>
+  <div id="posts">
+    <article class="card" data-post-id="official-1">
+      <div class="post-head"><div class="avatar">O</div><div><div class="post-name">ORIDNA Official</div><div class="post-date">المحتوى المميز · الآن</div></div></div>
+      <img class="post-image" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900" alt="محتوى إبداعي">
+      <div class="post-text">كل فكرة عظيمة تبدأ بخطوة. أهلاً بك في عالم ORIDNA، حيث يلتقي الإبداع بالتكنولوجيا.</div>
+      <div class="actions">
+        <button onclick="toggleLike('official-1',this)">♡ إعجاب <b id="count-official-1">0</b></button>
+        <button onclick="toggleComments('official-1')">♧ تعليق</button>
+        <button onclick="share()">↗ مشاركة</button>
+      </div>
+      <div class="comment-list" id="comments-official-1"></div>
+    </article>
+    <article class="card" data-post-id="official-2">
+      <div class="post-head"><div class="avatar">AI</div><div><div class="post-name">ORIDNA AI</div><div class="post-date">مختبر الإبداع</div></div></div>
+      <img class="post-image" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900" alt="الذكاء الاصطناعي">
+      <div class="post-text">اكتشف إمكانيات الذكاء الاصطناعي. تحويل المحتوى الأصلي هو جوهر رؤيتنا.</div>
+      <div class="actions">
+        <button onclick="toggleLike('official-2',this)">♡ إعجاب <b id="count-official-2">0</b></button>
+        <button onclick="toggleComments('official-2')">♧ تعليق</button>
+        <button onclick="share()">↗ مشاركة</button>
+      </div>
+      <div class="comment-list" id="comments-official-2"></div>
+    </article>
   </div>
 </section>
+
 <section id="explore" class="panel">
   <h2>اكتشف</h2>
   <p class="sub">اكتشف أفكاراً ومبدعين من جميع أنحاء العالم.</p>
-  <input placeholder="ابحث عن فيديوهات ومبدعين...">
+  <input id="searchInput" placeholder="ابحث في المنشورات..." oninput="searchPosts(this.value)">
   <div class="pill">الفيديوهات · الإبداع · الذكاء الاصطناعي</div>
+  <p class="sub" style="margin-top:18px">نتائج البحث تظهر من المنشورات المتاحة على هذا الجهاز.</p>
+  <div id="searchResults"></div>
 </section>
+
 <section id="create" class="panel">
   <h2>أنشئ منشوراً</h2>
   <p class="sub">شارك فكرتك مع مجتمع ORIDNA.</p>
-  <textarea id="postText" rows="5" placeholder="ماذا تريد أن تشارك؟"></textarea>
+  <textarea id="postText" rows="5" maxlength="2000" placeholder="ماذا تريد أن تشارك؟"></textarea>
   <button class="gold" onclick="publish()">نشر المنشور</button>
-  <p id="status" class="sub"></p>
+  <p id="status" class="status" aria-live="polite"></p>
 </section>
+
 <section id="messages" class="panel">
   <h2>الرسائل</h2>
   <p class="sub">نظام المحادثات قيد التطوير.</p>
 </section>
+
 <section id="profile" class="panel">
   <h2>حسابي</h2>
   <div class="avatar">O</div>
   <p>ORIDNA Creator</p>
   <p class="sub">مرحباً بك في مجتمع المبدعين.</p>
   <div class="pill">ملف شخصي تجريبي</div>
+  <p class="sub" id="profilePostCount" style="margin-top:16px">منشوراتك على هذا الجهاز: 0</p>
 </section>
 <footer>ORIDNA © 2026 · ONE WORLD. ORIGINAL CONTENT.</footer>
 </main>
-<nav>
-<button class="active" onclick="show('home',this)"><span>⌂</span>الرئيسية</button>
-<button onclick="show('explore',this)"><span>⌕</span>اكتشف</button>
-<button onclick="show('create',this)"><span class="create">+</span>إنشاء</button>
-<button onclick="show('messages',this)"><span>✉</span>الرسائل</button>
-<button onclick="show('profile',this)"><span>◉</span>حسابي</button>
+
+<nav aria-label="التنقل الرئيسي">
+<button class="active" data-target="home" onclick="show('home',this)"><span>⌂</span>الرئيسية</button>
+<button data-target="explore" onclick="show('explore',this)"><span>⌕</span>اكتشف</button>
+<button data-target="create" onclick="show('create',this)"><span class="create">+</span>إنشاء</button>
+<button data-target="messages" onclick="show('messages',this)"><span>✉</span>الرسائل</button>
+<button data-target="profile" onclick="show('profile',this)"><span>◉</span>حسابي</button>
 </nav>
+
 <script>
-function show(id,btn){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[1].classList.add('active');
-window.scrollTo(0,0);
+const STORAGE_KEY = 'oridna_prototype_posts_v1';
+const LIKES_KEY = 'oridna_prototype_likes_v1';
+const COMMENTS_KEY = 'oridna_prototype_comments_v1';
+
+function readStore(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    return fallback;
+  }
 }
-function like(btn){
-let b=btn.querySelector('b');
-let liked=btn.dataset.liked==='yes';
-let n=Number(b.textContent)+(liked?-1:1);
-b.textContent=n;
-btn.dataset.liked=liked?'no':'yes';
-btn.firstChild.textContent=liked?'♡ إعجاب ':'♥ أعجبني ';
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
-function share(){
-if(navigator.share)navigator.share({title:'ORIDNA',text:'اكتشف منصة ORIDNA'});
-else alert('مشاركة ORIDNA');
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('nav button').forEach(button => button.classList.remove('active'));
+  const navButton = btn || document.querySelector('nav button[data-target="' + id + '"]');
+  if (navButton) navButton.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'profile') updateProfileCount();
 }
-function publish(){
-let t=document.getElementById('postText');
-if(!t.value.trim()){alert('اكتب منشورك أولاً');return;}
-let card=document.createElement('div');
-card.className='card';
-card.innerHTML='<div class="post-head"><div class="avatar">O</div><div><div class="post-name">ORIDNA Creator</div><div class="post-date">الآن</div></div></div>';
-let p=document.createElement('div');
-p.className='post-text';
-p.textContent=t.value;
-card.appendChild(p);
-document.getElementById('home').insertBefore(card,document.getElementById('home').children[3]);
-t.value='';
-document.getElementById('status').textContent='تمت إضافة المنشور إلى العرض التجريبي.';
-show('home',document.querySelector('nav button'));
+function toggleLike(id, button) {
+  const likes = readStore(LIKES_KEY, {});
+  likes[id] = !likes[id];
+  writeStore(LIKES_KEY, likes);
+  const count = document.getElementById('count-' + id);
+  if (count) count.textContent = likes[id] ? '1' : '0';
+  if (button) {
+    button.classList.toggle('liked', !!likes[id]);
+    button.firstChild.textContent = likes[id] ? '♥ أعجبني ' : '♡ إعجاب ';
+  }
 }
+function applySavedLikes() {
+  const likes = readStore(LIKES_KEY, {});
+  Object.keys(likes).forEach(id => {
+    if (!likes[id]) return;
+    const count = document.getElementById('count-' + id);
+    const button = document.querySelector('[data-post-id="' + id + '"] .actions button');
+    if (count) count.textContent = '1';
+    if (button) {
+      button.classList.add('liked');
+      button.firstChild.textContent = '♥ أعجبني ';
+    }
+  });
+}
+function share() {
+  if (navigator.share) {
+    navigator.share({title:'ORIDNA', text:'اكتشف منصة ORIDNA', url:location.href}).catch(() => {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(location.href).then(() => alert('تم نسخ رابط ORIDNA'));
+  } else {
+    alert('رابط ORIDNA: ' + location.href);
+  }
+}
+function makePostCard(post) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.postId = post.id;
+
+  const head = document.createElement('div');
+  head.className = 'post-head';
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.textContent = 'O';
+  const details = document.createElement('div');
+  const name = document.createElement('div');
+  name.className = 'post-name';
+  name.textContent = 'ORIDNA Creator';
+  const date = document.createElement('div');
+  date.className = 'post-date';
+  date.textContent = post.date || 'منشور تجريبي';
+  details.append(name, date);
+  head.append(avatar, details);
+
+  const text = document.createElement('div');
+  text.className = 'post-text';
+  text.textContent = post.text;
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  const like = document.createElement('button');
+  like.innerHTML = '♡ إعجاب <b id="count-' + post.id + '">0</b>';
+  like.onclick = () => toggleLike(post.id, like);
+  const comment = document.createElement('button');
+  comment.textContent = '♧ تعليق';
+  comment.onclick = () => toggleComments(post.id);
+  const shareButton = document.createElement('button');
+  shareButton.textContent = '↗ مشاركة';
+  shareButton.onclick = share;
+  actions.append(like, comment, shareButton);
+
+  const comments = document.createElement('div');
+  comments.className = 'comment-list';
+  comments.id = 'comments-' + post.id;
+  card.append(head, text, actions, comments);
+  return card;
+}
+function loadPosts() {
+  const posts = readStore(STORAGE_KEY, []);
+  const container = document.getElementById('posts');
+  posts.slice().reverse().forEach(post => container.insertBefore(makePostCard(post), container.firstChild));
+  applySavedLikes();
+  updateProfileCount();
+  renderSearch('');
+  renderSavedComments();
+}
+function publish() {
+  const input = document.getElementById('postText');
+  const status = document.getElementById('status');
+  const text = input.value.trim();
+  if (!text) {
+    status.textContent = 'اكتب منشورك أولاً.';
+    return;
+  }
+  const posts = readStore(STORAGE_KEY, []);
+  const post = {id:'post-' + Date.now(), text:text, date:'الآن'};
+  posts.push(post);
+  if (!writeStore(STORAGE_KEY, posts)) {
+    status.textContent = 'تعذر الحفظ على هذا الجهاز. تحقق من مساحة التخزين وإعدادات المتصفح.';
+    return;
+  }
+  document.getElementById('posts').insertBefore(makePostCard(post), document.getElementById('posts').firstChild);
+  input.value = '';
+  status.textContent = 'تم حفظ المنشور على هذا الجهاز.';
+  updateProfileCount();
+  show('home');
+}
+function toggleComments(id) {
+  const area = document.getElementById('comments-' + id);
+  if (!area) return;
+  if (area.querySelector('form')) {
+    area.innerHTML = '';
+    renderComments(id);
+    return;
+  }
+  area.innerHTML = '';
+  const form = document.createElement('form');
+  const input = document.createElement('input');
+  input.className = 'small-input';
+  input.placeholder = 'اكتب تعليقك...';
+  input.maxLength = 500;
+  input.setAttribute('aria-label', 'اكتب تعليقك');
+  const submit = document.createElement('button');
+  submit.className = 'gold';
+  submit.type = 'submit';
+  submit.textContent = 'إضافة تعليق';
+  form.append(input, submit);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    const comments = readStore(COMMENTS_KEY, {});
+    comments[id] = comments[id] || [];
+    comments[id].push({text:text, date:'الآن'});
+    if (!writeStore(COMMENTS_KEY, comments)) {
+      alert('تعذر حفظ التعليق على هذا الجهاز.');
+      return;
+    }
+    renderComments(id);
+  };
+  area.appendChild(form);
+  renderComments(id);
+}
+function renderComments(id) {
+  const area = document.getElementById('comments-' + id);
+  if (!area) return;
+  const comments = readStore(COMMENTS_KEY, {});
+  (comments[id] || []).forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'comment-item';
+    row.textContent = 'ORIDNA Creator: ' + item.text;
+    area.appendChild(row);
+  });
+}
+function renderSavedComments() {
+  const comments = readStore(COMMENTS_KEY, {});
+  Object.keys(comments).forEach(id => renderComments(id));
+}
+function searchPosts(query) {
+  renderSearch(query);
+}
+function renderSearch(query) {
+  const results = document.getElementById('searchResults');
+  if (!results) return;
+  results.innerHTML = '';
+  const q = (query || '').trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('#posts .card'));
+  let found = 0;
+  cards.forEach(card => {
+    const content = card.innerText.toLowerCase();
+    if (!q || content.includes(q)) {
+      const clone = card.cloneNode(true);
+      clone.querySelectorAll('button').forEach(button => button.removeAttribute('onclick'));
+      results.appendChild(clone);
+      found++;
+    }
+  });
+  if (found === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = 'لا توجد نتائج مطابقة.';
+    results.appendChild(empty);
+  }
+}
+function updateProfileCount() {
+  const posts = readStore(STORAGE_KEY, []);
+  const count = document.getElementById('profilePostCount');
+  if (count) count.textContent = 'منشوراتك على هذا الجهاز: ' + posts.length;
+}
+loadPosts();
 </script>
 </body>
 </html>
